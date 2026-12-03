@@ -10,6 +10,8 @@ General list of documentation, code and environments used for QA of the mysdworx
 ## Code repositories (Azure DevOps, org `sdworx`)
 - Channels.ApiGateway (app BFF), project Digital Channels: https://sdworx.visualstudio.com/Digital%20Channels/_git/Channels.ApiGateway
 - FunctionalitiesEvents (activity events → MAPI messages and templates), project **Channels Content**: https://sdworx.visualstudio.com/Channels%20Content/_git/FunctionalitiesEvents
+- Channels.FeatureManagement (Feature Management + User Settings API, `src/Channels.UserSettings.Web`), project Digital Channels: https://sdworx.visualstudio.com/Digital%20Channels/_git/Channels.FeatureManagement
+- my-sdworx (portal; technical docs in `/docs/Technical-documentation`), project Digital Channels: https://sdworx.visualstudio.com/Digital%20Channels/_git/my-sdworx
 
 ## Adjacent local repos
 - BFF endpoint overview: `C:\Code files\APP automation\shared\schemas\openapi\bff.md`
