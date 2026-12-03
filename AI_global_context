@@ -14,14 +14,21 @@ Read first. Purpose: QA of the mysdworx mobile app (SD Worx), Flutter, Android p
 - ADO: org `sdworx`, project `Digital Channels`, area path `Digital Channels` (for links and work items most likely `Digital Channels\App and Features`, e.g. `Digital Channels\App and Features\Channels App - APP Development`, unless stated otherwise). Master test plan: "Release testing: mysdworx app master" (ID 1132029). Board lanes = release version (e.g. 4.27.0).
 
 ## Local files (folder -> purpose)
-- `Claims/`: Claim_APIdoc (API doc), Claim_APIrequests.json (OpenAPI 3.0.4, Expenses tag only), Claim_APIrequests.backup.json (full original), Claim_FunctionalDoc_Requester, Claim_FunctionalDoc_Approver, Claim_TestCases, Claim_ProposedTestCases_ADO.
-- `Document Parser/`: receipt AI autofill findings. context.md, open-questions.md, response-variants.md, PARSER_CURRENCY_MATRIX.md, CurrencyConversion_TestPermutations.md, mocks/ (response variants, README.md), results/.
-- `Forms/`: sample form JSON, simple-expression permutations (Simple Expressions - Test Permutations.md), Results.md, clocking v2/, simpleExpressions/, others/, ticketing/, viewOnly/.
-- `Payslips/`: wrapping_variants.json, wrapping_variants_backend.json, example/, results/.
-- `Unwanted VAT item bug/`: nordic-receipt.json, levis-receipt (bug reproduction).
-- `tools/`: capture-screens.ps1 (screenshot scroll capture), claims-helper.js (Appium helper), _out/ (generated output).
+All reference material lives in `resources/<feature>/` (lowercase kebab-case). Per-change subfolders (e.g. `inbox/todo/`) usually hold a `test-instructions.md` plus captured responses.
+- `resources/claims/`: Claim_APIdoc (API doc), Claim_APIrequests.json (OpenAPI 3.0.4, Expenses tag only), oapi_Claim_APIrequests.backup.json (full original), Claim_FunctionalDoc_Requester, Claim_FunctionalDoc_Approver, Claim_TestCases, Claim_ProposedTestCases_ADO.
+- `resources/document-parser/`: receipt AI autofill findings. context.md, open-questions.md, response-variants.md, PARSER_CURRENCY_MATRIX.md, CurrencyConversion_TestPermutations.md, mocks/, results/.
+- `resources/employee-benefit-card/`: API contracts and test tasks.
+- `resources/forms/`: sample form JSON and permutations. clocking-v2/, file/, others/, search/, simpleExpressions/, ticketing/, viewOnly/, wizard-vs-simple-testplanchanges/.
+- `resources/home/`: aitool/ (Assist tool), assist-consent/, feature-functionality-map/, new-indicator/, widgets/.
+- `resources/icons/`: icons.html.
+- `resources/inbox/`: todo/ (messaging v2 to-do API tests, captured responses).
+- `resources/payslips/`: wrapping_variants.json, wrapping_variants_backend.json, example/, results/.
+- `sources/sources.md`: general list of API docs, repos (with their ADO project), adjacent local repos, wiki locations. Check it before searching for a source.
+- `tools/device/`: capture-screens.ps1 (screenshot scroll capture), claims-helper.js (Appium helper). `tools/tracking/`: Firebase Analytics capture scripts + README. `tools/load-env.js`: loads `.env`.
+- `output/`: generated artefacts (device dumps, tracking logs/reports). Committed, not git-ignored.
 - `tests/parsedocument.spec.js`: WebdriverIO spec.
-- Root: package.json, wdio.conf.js (WebdriverIO config, Appium, uiautomator2), RESTORE.md removed.
+- `.github/copilot-instructions.md`: full AI instructions. `.github/prompts/test-instruction.prompt.md`: `/test-instruction <ADO work item>` writes test instructions for a ticket into `resources/<feature>/<change>/test-instructions.md`.
+- Root: package.json, wdio.conf.js (WebdriverIO config, Appium, uiautomator2), `.env.example` (copy to git-ignored `.env`, set `DEVICE_UDID`).
 
 ## Tools and environment
 - Device: Android, id from `adb devices` (set as `DEVICE_UDID` for the helper), traffic via HTTP Toolkit proxy (port 8000).
@@ -30,7 +37,8 @@ Read first. Purpose: QA of the mysdworx mobile app (SD Worx), Flutter, Android p
 - Appium: `npm run appium:start` (port 4723). UiAutomator2 driver 5.0.3, Android 15 caps.
 - Flutter: no usable `text`/`resource-id`. Use accessibility `content-desc` selectors with partial (`contains`) matching. Counts are embedded in labels (e.g. `Draft claims\n2`).
 - Shell: PowerShell 5.1. Chain with `;`, not `&&`. For non-trivial JS, write a temp `.js` file, run it, delete it.
-- MCP servers: HTTP Toolkit, Azure DevOps (wiki, work items, test plans, pipelines, repos), Playwright (web), Azure (azmcp, rare), Context7 (library docs).
+- MCP servers: workspace `.vscode/mcp.json` defines HTTP Toolkit and Azure DevOps (`@azure-devops/mcp` via npx, `--authentication azcli`: user must have run `az login`). Playwright, Azure (azmcp) and Context7 may be available at user level.
+- ADO repos are not all in `Digital Channels`: FunctionalitiesEvents is in project `Channels Content`. Resolve a PR's repository by ID before fetching it. Repos and docs are listed in `sources/sources.md`.
 
 ## App behaviour
 - Auth: bearer token, ~30 min expiry. Idle sessions fall back to login; re-login before capturing.
@@ -42,11 +50,11 @@ Read first. Purpose: QA of the mysdworx mobile app (SD Worx), Flutter, Android p
 - Do not create markdown files documenting changes unless asked. Edit the relevant file directly.
 - Re-read a file before editing: the user may hand-edit it.
 - Filenames often have no extension. Match the convention for sibling docs.
-- Put reference docs and manual-test evidence in the feature folder. Scripts go in `tools/`, generated output in `tools/_out/`.
+- Put reference docs and manual-test evidence in `resources/<feature>/`. Scripts go in `tools/`, generated output in `output/`.
 
 ## Task checklist
-1. Identify domain (Expenses / Claims / Approvals) and perspective (requester / approver).
-2. Pull behaviour from the wiki; cross-check `Claims/Claim_APIrequests.json`.
+1. Identify domain (Expenses / Claims / Approvals / Inbox / ...) and perspective (requester / approver).
+2. Pull behaviour from the wiki; cross-check `resources/claims/Claim_APIrequests.json` for claims. For an ADO ticket, use `/test-instruction`.
 3. For live checks: device logged in, traffic via HTTP Toolkit, evidence via adb pipeline.
 4. For mocks: user creates the Modify rule in HTTP Toolkit, then re-scan from a fresh form.
 5. Record findings in the existing feature doc. Raise bugs/test cases in ADO only when asked.

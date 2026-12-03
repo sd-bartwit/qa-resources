@@ -63,7 +63,7 @@ Absences, Overtime, **Expenses**, **Expense Claims**, Pending Approvals (Absence
 |--|--|
 | **Functional docs (canonical)** | Azure DevOps wiki — project **Digital Channels**, wiki **`Digital-Channels.wiki`** (id `c18f6113-3cba-4571-998b-640f412cb281`), under path `/Channels App/mysdworx app/Functional documentation/...`. Requester = `Expense Claims/...`; Approver = `Pending Approvals/Claims/...`; core expense behaviour = `Expenses/...`. |
 | **QA Hub (our published QA space)** | Azure DevOps wiki **`Digital-Channels.wiki`**, page path `/Channels App/Test Documentation/QA Hub` (subpages: Testware, How To's, Points of Contact, Copy-Pastes). This is where **our** QA deliverables get published (test results, how-tos, templates). Publish clone-free by pasting a self-contained `.md` into a new subpage. |
-| **Claims API** | `resources/claims/Claim_APIdoc` (written API doc) + `resources/claims/Claim_APIrequests.json` (OpenAPI 3.0.4, filtered to Expenses tag; full original in `resources/claims/Claim_APIrequests.backup.json`). |
+| **Claims API** | `resources/claims/Claim_APIdoc` (written API doc) + `resources/claims/Claim_APIrequests.json` (OpenAPI 3.0.4, filtered to Expenses tag; full original in `resources/claims/oapi_Claim_APIrequests.backup.json`). |
 | **Claims functional context** | `resources/claims/Claim_FunctionalDoc_Requester` and `resources/claims/Claim_FunctionalDoc_Approver` (distilled from the wiki; QA-oriented). |
 | **Document-parser (receipt AI autofill) findings** | `resources/document-parser/context.md`, `open-questions.md`, `results/results-log.md`, and `mocks/`. |
 | **Forms** | `resources/forms/` (sample form JSON responses + simple-expression test permutations). |
@@ -110,7 +110,6 @@ tools/              scripts that do something
 output/             generated artefacts only (tracking/logs_raw, tracking/reports, device/)
 tests/              WebdriverIO specs
 package.json, wdio.conf.js   dependencies + WebdriverIO config
-package.json, wdio.conf.js   npm workspace root + WebdriverIO config
 ```
 Rules: scripts go in `tools/`, generated output in `output/`, reference docs and manual-test evidence in `resources/<feature>/`.
 
