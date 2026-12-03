@@ -69,6 +69,7 @@ Absences, Overtime, **Expenses**, **Expense Claims**, Pending Approvals (Absence
 | **Forms** | `resources/forms/` (sample form JSON responses + simple-expression test permutations). |
 | **Payslips** | `resources/payslips/` (wrapping variants, examples, results). |
 | **Tracking (Firebase Analytics)** | `tools/tracking/README.md`. |
+| **General source list** | `sources/sources.md` (API docs, repos, adjacent local repos, wiki locations). |
 
 ### Azure DevOps identifiers (for MCP tools / scripts)
 | Key | Value |
@@ -99,6 +100,7 @@ Absences, Overtime, **Expenses**, **Expense Claims**, Pending Approvals (Absence
 ## 5b. Workspace layout
 ```
 .github/            copilot-instructions.md (this file), prompts/
+sources/            sources.md: general list of docs, repos and locations
 resources/          per-feature reference material (docs, mocks, results)
   claims/  document-parser/  forms/  payslips/     (lowercase kebab-case)
     <docs at folder root>, mocks/ (response variants), results/ (run logs + evidence)
