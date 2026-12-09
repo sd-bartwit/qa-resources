@@ -1,107 +1,125 @@
 {
-    "result": {
-        "type": "Simple",
-        "items": [
-            {
-                "type": "Text",
-                "value": "Anna",
-                "id": "name",
-                "name": "Driver: Name",
-                "required": false,
-                "readOnly": false,
-                "visible": true
-            },
-            {
-                "type": "Text",
-                "value": "test@test.com",
-                "id": "email",
-                "name": "Driver: Email",
-                "required": false,
-                "readOnly": false,
-                "visible": true
-            },
-            {
-                "type": "Text",
-                "value": "2",
-                "allowedValues": [
-                    {
-                        "id": "1",
-                        "value": "Red"
-                    },
-                    {
-                        "id": "2",
-                        "value": "Green"
-                    },
-                    {
-                        "id": "3",
-                        "value": "Blue"
-                    }
-                ],
-                "id": "color",
-                "name": "Driver: Color (select)",
-                "required": false,
-                "readOnly": false,
-                "visible": true
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-empty",
-                "name": "SE-401 visible = empty( #name )",
-                "required": false,
-                "readOnly": false,
-                "visible": "empty( #name )"
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-not-empty-req",
-                "name": "SE-402 required = not( empty( #name ) )",
-                "required": "not( empty( #name ) )",
-                "readOnly": false,
-                "visible": true
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-eq-select",
-                "name": "SE-403 visible = eq( #color, \"2\" )",
-                "required": false,
-                "readOnly": false,
-                "visible": "eq( #color, \"2\" )"
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-contains",
-                "name": "SE-404 visible = contains( #name, \"nn\" )",
-                "required": false,
-                "readOnly": false,
-                "visible": "contains( #name, \"nn\" )"
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-not-eq",
-                "name": "SE-406 visible = not( eq( #color, \"3\" ) )",
-                "required": false,
-                "readOnly": false,
-                "visible": "not( eq( #color, \"3\" ) )"
-            },
-            {
-                "type": "Text",
-                "value": "",
-                "id": "str-email-empty",
-                "name": "SE-407 visible = empty( #email )",
-                "required": false,
-                "readOnly": false,
-                "visible": "empty( #email )"
-            }
+  "result": {
+    "type": "Simple",
+    "items": [
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": true,
+        "type": "Text",
+        "value": "Anna",
+        "id": "name",
+        "name": "Driver: Name"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": true,
+        "type": "Text",
+        "value": "test@test.com",
+        "id": "email",
+        "name": "Driver: Email"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": true,
+        "type": "Text",
+        "value": "2",
+        "allowedValues": [
+          {
+            "id": "1",
+            "value": "Red"
+          },
+          {
+            "id": "2",
+            "value": "Green"
+          },
+          {
+            "id": "3",
+            "value": "Blue"
+          }
         ],
-        "changesOnly": false,
-        "title": "4. String / empty / contains",
-        "description": "SE-401..SE-407",
-        "viewOnly": false
-    },
-    "state": "Success"
+        "id": "color",
+        "name": "Driver: Color (select)"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "empty( #name )",
+        "type": "Text",
+        "value": "",
+        "id": "str-empty",
+        "name": "SE-401 visible = empty( #name )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "eq( #color, \"2\" )",
+        "type": "Text",
+        "value": "",
+        "id": "str-eq-select",
+        "name": "SE-403 visible = eq( #color, \"2\" )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "contains( #name, \"nn\" )",
+        "type": "Text",
+        "value": "",
+        "id": "str-contains",
+        "name": "SE-404 visible = contains( #name, \"nn\" )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "#name",
+        "type": "Text",
+        "value": "",
+        "id": "str-truthy-ref",
+        "name": "SE-408 visible = #name"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "startswith( lower( #name ), \"an\" )",
+        "type": "Text",
+        "value": "",
+        "id": "str-startswith-lower",
+        "name": "SE-409 visible = startswith( lower( #name ), \"an\" )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "in( #color, ['1','3'] )",
+        "type": "Text",
+        "value": "",
+        "id": "str-in-list",
+        "name": "SE-410 visible = in( #color, ['1','3'] )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "gt( len( #name ), 3 )",
+        "type": "Text",
+        "value": "",
+        "id": "str-len",
+        "name": "SE-411 visible = gt( len( #name ), 3 )"
+      },
+      {
+        "required": false,
+        "readOnly": false,
+        "visible": "match( #email, \"@\" )",
+        "type": "Text",
+        "value": "",
+        "id": "str-match",
+        "name": "SE-412 visible = match( #email, \"@\" )"
+      }
+    ],
+    "changesOnly": false,
+    "title": "4. String / empty / contains",
+    "description": "SE-401…SE-412 · start name \"Anna\", email filled, color Green · script: name \"Ana\" → name empty → color Blue + email \"abc\"",
+    "viewOnly": false
+  },
+  "state": "Success"
 }
