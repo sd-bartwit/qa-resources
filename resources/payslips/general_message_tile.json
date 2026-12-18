@@ -1,0 +1,219 @@
+{
+  "result": {
+    "label": "Payslip",
+    "currency": {
+      "value": 36182.37,
+      "isoCode": "SEK"
+    },
+    "bankAccount": "3300-890101028 / SE0001231834909",
+    "amountInfo": "Payment Date 25 May 2026",
+    "period": {
+      "fromUtc": "2026-05-01T00:00:00Z",
+      "toUtc": "2026-05-31T00:00:00Z",
+      "periodType": "Monthly"
+    },
+    "metadataSections": [
+      {
+        "title": "Vacation",
+        "description": "[M1] Regression: titled metadata section with description.",
+        "items": [
+          {
+            "title": "Paid vacation days",
+            "value": "25"
+          },
+          {
+            "title": "Saved days",
+            "value": "5"
+          },
+          {
+            "title": "",
+            "description": "[M2] Nested item with EMPTY title (title is required by the app model): must stay unchanged (not an informational field).",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "description": "[M3] Metadata section WITHOUT title (More tab). Feature is implemented for the Payment tab only: note how this renders.",
+        "items": [
+          {
+            "title": "Item",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "title": "Tax information",
+        "items": [
+          {
+            "title": "Tax table",
+            "value": "33"
+          },
+          {
+            "title": "Column",
+            "value": "1"
+          }
+        ]
+      }
+    ],
+    "paymentSections": [
+      {
+        "description": "[I1] First section, short informational message (1 line, no chevron)."
+      },
+      {
+        "currency": {
+          "value": 45000,
+          "isoCode": "SEK"
+        },
+        "title": "Monthly wage",
+        "description": "[T1] Titled section WITH description: regular expandable tile, description opens on title tap.",
+        "items": [
+          {
+            "title": "Code",
+            "value": "  100"
+          },
+          {
+            "title": "From",
+            "value": "2026-05-01"
+          },
+          {
+            "title": "To",
+            "value": "2026-05-31"
+          }
+        ]
+      },
+      {
+        "currency": {
+          "value": 2500,
+          "isoCode": "SEK"
+        },
+        "title": "Bonus (vacation accrual, ITP Mobile wage parts)",
+        "items": [
+          {
+            "title": "Code",
+            "value": "  150"
+          },
+          {
+            "title": "Note",
+            "value": "Great job"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "description": "[I2] title = null. Informational message of about three lines: the bonus above was paid out as a one-off amount and is not part of the monthly wage."
+      },
+      {
+        "title": "",
+        "description": "[I3] title = \"\" (empty string). Must render as informational field, not as a tile with an empty title."
+      },
+      {
+        "description": "[I4] About 4 lines (boundary). Line breaks depend on screen width and font size: at default font this should just fit within the 4-line limit, so no chevron is expected. Check it also at large font. END"
+      },
+      {
+        "description": "[I5] Long message (more than 4 lines). Your salary for this period has been calculated according to the collective agreement that was renewed on 1 January. Retroactive adjustments for January to April are included in this payslip as a separate line. If you have questions about the calculation, please contact the payroll department via the employee portal before the end of the month. END OF MESSAGE"
+      },
+      {
+        "currency": {
+          "value": 2872.34,
+          "isoCode": "SEK"
+        },
+        "title": "Overtime",
+        "description": "[T2] Titled section with description and items.",
+        "items": [
+          {
+            "title": "Code",
+            "value": "  310"
+          },
+          {
+            "title": "Quantity",
+            "value": "8.00"
+          },
+          {
+            "title": "Unit price",
+            "value": "359.04"
+          }
+        ]
+      },
+      {
+        "description": "[I6] Very long message with line breaks.\n\n1. Vacation: from 1 June your remaining vacation days from the previous year will be paid out automatically unless you transfer them to the vacation bank before 31 May.\n2. Pension: the employer contribution to the ITP pension plan has increased to 4.5% of the gross salary.\n3. Tax: a new tax table applies from this month. Check your preliminary tax with the Swedish Tax Agency.\n4. Benefits: the wellness allowance can be claimed until 15 December via the expense app.\n\nKind regards, the payroll team. END OF MESSAGE"
+      },
+      {
+        "currency": {
+          "value": 999,
+          "isoCode": "SEK"
+        },
+        "description": "[I7] No title but WITH currency (999 SEK) and items: amount and items must NOT be shown, only this text.",
+        "items": [
+          {
+            "title": "Code",
+            "value": "  999"
+          },
+          {
+            "title": "Hidden item",
+            "value": "should not be visible"
+          }
+        ]
+      },
+      {
+        "currency": {
+          "value": 123,
+          "isoCode": "SEK"
+        },
+        "items": [
+          {
+            "title": "Code",
+            "value": "  998"
+          }
+        ]
+      },
+      {
+        "description": "",
+        "items": []
+      },
+      {
+        "description": "[I8] Previous two sections (no title + no description, no title + empty description) must be completely hidden: no empty tile, no gap."
+      },
+      {
+        "description": "[I9] Swedish & URL/email: Övertidsersättning för helgdagar och kvällar betalas ut nästa månad. Läs mer på www.testföretaget.se/lön/övertid eller kontakta löneavdelningen.support.international@testföretaget-concern-group.com"
+      },
+      {
+        "description": "[I10] ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "currency": {
+          "value": 1562.5,
+          "isoCode": "SEK"
+        },
+        "title": "   ",
+        "description": "[E1] title = 3 spaces (whitespace only). Observe: tile with blank title or informational field? Note the result."
+      },
+      {
+        "currency": {
+          "value": -11250.47,
+          "isoCode": "SEK"
+        },
+        "title": "Tax",
+        "items": [
+          {
+            "title": "Code",
+            "value": " 9001"
+          }
+        ]
+      },
+      {
+        "currency": {
+          "value": 10,
+          "isoCode": "SEK"
+        },
+        "title": "Rounding adjustment",
+        "items": []
+      },
+      {
+        "description": "[I11] Last section before the bank account tile, short message."
+      }
+    ],
+    "additionalInfoOnSpecificItems": true
+  },
+  "state": "Success",
+  "error": {}
+}
